@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎉 Lucky Birthday Card Generator 🎉</title>
+
+  <!-- Simple PWA support so it can be installed when shared -->
+  <meta name="theme-color" content="#ff4f9a" />
+  <link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;Lucky Birthday Cards&quot;,&quot;short_name&quot;:&quot;BirthdayCards&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#fff5fb&quot;,&quot;theme_color&quot;:&quot;#ff4f9a&quot;}" />
+
+  <style>
+    :root {
+      --pink: #ff4f9a;
+      --yellow: #ffd84d;
+      --purple: #7b5cff;
+      --bg: #fff5fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #ffffff);
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      color: white;
+      padding: 1.6rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.3rem;
+    }
+
+    header p {
+      margin: 0.4rem 0 0;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.5rem;
+    }
+
+    .form-panel {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+    }
+
+    .form-panel h2 {
+      margin-top: 0;
+      color: var(--purple);
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      margin-top: 0.4rem;
+      padding: 0.6rem 0.7rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 2px solid #eee;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 1.4rem;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.8rem;
+      font-size: 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .make {
+      background: linear-gradient(90deg, var(--yellow), var(--pink));
+    }
+
+    .lucky {
+      background: linear-gradient(90deg, #7bffb1, #4fd3ff);
+    }
+
+    .cards-panel h2 {
+      margin-top: 0;
+      color: var(--pink);
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+    }
+
+    .birthday-card {
+      background: linear-gradient(180deg, #ffffff, #fffaf0);
+      border-radius: 14px;
+      padding: 1.2rem;
+      border-left: 14px solid var(--purple);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+      animation: popIn 0.4s ease-out;
+      position: relative;
+    }
+
+    .birthday-card::before {
+      content: "🎂";
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      background: var(--yellow);
+      border-radius: 50%;
+      padding: 0.45rem 0.55rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .card-inner {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem;
+      border: 2px dashed #f2c7dc;
+    }
+
+    .card-inner h3 {
+      margin-top: 0;
+      color: var(--purple);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎉 The “I’m Feeling Lucky” Birthday Card Machine 🎉</h1>
+    <p>Ridiculous cards. Zero effort.</p>
+  </header>
+
+  <main class="container">
+    <section class="form-panel">
+      <h2>Create Your Card</h2>
+
+      <label>Name
+        <input id="name" type="text" value="Golu" />
+      </label>
+
+      <label>Age
+        <input id="age" type="number" placeholder="e.g. 29" />
+      </label>
+
+      <label>Hobby
+        <input id="hobby" type="text" placeholder="e.g. dancing, coding" />
+      </label>
+
+      <label>Adjective
+        <input id="adj" type="text" placeholder="e.g. legendary, chaotic" />
+      </label>
+
+      <div class="buttons">
+        <button class="make" onclick="addCard()">Make My Card 🎈</button>
+        <button class="lucky" onclick="feelingLucky()">🍀 I’m Feeling Lucky</button>
+      </div>
+    </section>
+
+    <section class="cards-panel">
+      <h2>Your Birthday Cards</h2>
+      <div id="stack" class="card-stack"></div>
+    </section>
+  </main>
+
+  <script>
+    const randomNames = ["Pratibha", "Captain Sparkles", "Legend", "Boss Human"]; 
+    const randomHobbies = ["sleeping", "overthinking", "eating cake", "avoiding emails", "being iconic"]; 
+    const randomAdjs = ["legendary", "chaotic", "magnificent", "slightly unhinged", "dangerously fabulous"]; 
+    const randomAges = [18, 21, 25, 29, 32, 40, 99];
+
+    function feelingLucky() {
+      document.getElementById('name').value = randomNames[Math.floor(Math.random() * randomNames.length)];
+      document.getElementById('age').value = randomAges[Math.floor(Math.random() * randomAges.length)];
+      document.getElementById('hobby').value = randomHobbies[Math.floor(Math.random() * randomHobbies.length)];
+      document.getElementById('adj').value = randomAdjs[Math.floor(Math.random() * randomAdjs.length)];
+    }
+
+    function funnyMessage(name, age, hobby, adj) {
+      const lines = [
+        `At ${age}, you’re officially a ${adj} master of ${hobby}. Science confirms it.`,
+        `${age} years young and still being aggressively ${adj}. Truly inspirational.`,
+        `Some age like wine. You age like a ${adj} legend who loves ${hobby}.`,
+        `Breaking news: ${name}, age ${age}, still absolutely ${adj} and unstoppable at ${hobby}.`
+      ];
+      return lines[Math.floor(Math.random() * lines.length)];
+    }
+
+    function addCard() {
+      const name = document.getElementById('name').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const hobby = document.getElementById('hobby').value.trim();
+      const adj = document.getElementById('adj').value.trim();
+
+      if (!name || !age || !hobby || !adj) {
+        alert('Fill everything in… or press “I’m Feeling Lucky” 😄');
+        return;
+      }
+
+      const card = document.createElement('div');
+      card.className = 'birthday-card';
+
+      card.innerHTML = `
+        <div class="card-inner">
+          <h3>Dear ${name},</h3>
+          <p>Happy ${age}th Birthday! 🥳</p>
+          <p>${funnyMessage(name, age, hobby, adj)}</p>
+          <p>May your cake be big, your gifts be suspiciously expensive, and your vibes remain ${adj}.</p>
+          <p><strong>🎉 Birthday hugs included 🎉</strong></p>
+        </div>
+      `;
+
+      document.getElementById('stack').prepend(card);
+    }
+  </script>
+</body>
+</html>
